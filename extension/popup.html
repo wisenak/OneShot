@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <p id="title" class="title"></p>
+
+  <div id="ready">
+    <button id="save-pdf" class="btn primary">Save as PDF</button>
+    <button id="save-png" class="btn">Save as PNG</button>
+    <p id="blocked" class="sub note" hidden>This page can’t be saved.</p>
+  </div>
+
+  <div id="saving" hidden>
+    <button class="btn primary" disabled>Saving…</button>
+    <div class="bar"><span></span></div>
+  </div>
+
+  <div id="failed" hidden>
+    <p class="status"><span class="dot err"></span><span id="failed-title">Couldn’t Save PDF</span></p>
+    <p id="reason" class="sub"></p>
+    <button id="retry" class="btn primary gap">Try Again</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

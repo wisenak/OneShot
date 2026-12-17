@@ -1,0 +1,84 @@
+/* Apple HIG system colours, following the Mac's light or dark appearance. */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --label: rgba(0, 0, 0, 0.85);
+  --label2: rgba(0, 0, 0, 0.50);
+  --accent: #007AFF;         /* systemBlue */
+  --on-accent: #ffffff;
+  --btn: rgba(0, 0, 0, 0.06);
+  --btn-text: rgba(0, 0, 0, 0.85);
+  --red: #FF3B30;            /* systemRed */
+  --track: rgba(0, 0, 0, 0.08);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1e1e1e;
+    --label: rgba(255, 255, 255, 0.85);
+    --label2: rgba(255, 255, 255, 0.55);
+    --accent: #0A84FF;
+    --btn: rgba(255, 255, 255, 0.12);
+    --btn-text: rgba(255, 255, 255, 0.85);
+    --red: #FF453A;
+    --track: rgba(255, 255, 255, 0.12);
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); }
+body {
+  width: 280px;
+  padding: 14px;
+  color: var(--label);
+  font: 13px/1.4 -apple-system, BlinkMacSystemFont, sans-serif;
+}
+[hidden] { display: none !important; }
+
+.title {
+  font-size: 11px;
+  color: var(--label2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0 0 10px;
+}
+.title:empty { display: none; }
+
+.btn {
+  display: block;
+  width: 100%;
+  height: 28px;
+  border: 0;
+  border-radius: 7px;
+  font: 500 13px -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--btn);
+  color: var(--btn-text);
+  cursor: default;
+}
+.btn.primary { background: var(--accent); color: var(--on-accent); }
+.btn:disabled { opacity: 0.4; }
+.btn:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 50%, transparent); outline-offset: 1px; }
+.btn.gap { margin-top: 10px; }
+.btn + .btn { margin-top: 8px; }
+
+.status { display: flex; align-items: center; gap: 6px; font-weight: 600; margin: 0 0 2px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.dot.err { background: var(--red); }
+
+.sub { font-size: 11px; color: var(--label2); margin: 0; word-break: break-all; }
+.sub.note { margin-top: 8px; }
+
+/* Indeterminate progress bar: the length of the save is not known in advance. */
+.bar { height: 4px; border-radius: 2px; background: var(--track); overflow: hidden; margin-top: 10px; }
+.bar span {
+  display: block;
+  height: 100%;
+  width: 35%;
+  border-radius: 2px;
+  background: var(--accent);
+  animation: slide 1.2s ease-in-out infinite alternate;
+}
+@keyframes slide { from { transform: translateX(-10%); } to { transform: translateX(195%); } }
+@media (prefers-reduced-motion: reduce) {
+  .bar span { animation: none; width: 100%; opacity: 0.5; }
+}
